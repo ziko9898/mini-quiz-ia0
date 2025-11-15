@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Tech Challenge: Quiz IA & Informatica ⚡</title>
+    
+    <style>
+        /* CSS per un Design Vivace e Moderno */
+        body {
+            font-family: 'Poppins', sans-serif; /* Font moderno */
+            text-align: center;
+            padding: 20px;
+            background-color: #1a1a2e; /* Sfondo scuro (tema scuro moderno) */
+            color: #ffffff; /* Testo chiaro */
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: #2e2e4e; /* Contenitore leggermente più chiaro */
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            border: 3px solid #ff5722; /* Accento arancione brillante */
+        }
+        h1 {
+            color: #00bcd4; /* Blu ciano brillante */
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        p.subtitle {
+            font-size: 1.1em;
+            color: #b0bec5;
+            margin-bottom: 30px;
+        }
+        .question-box {
+            background-color: #3b3b5e; /* Sfondo domanda */
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-align: center;
+        }
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .options-container button {
+            flex-grow: 1;
+            min-width: 45%; 
+            background-color: #8c2ff2; /* Viola brillante */
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px #5e24a4; /* Ombra per effetto 3D */
+        }
+        .options-container button:hover:not(:disabled) {
+            background-color: #a04ef7;
+            transform: translateY(-2px);
+            box-shadow: 0 6px #5e24a4;
+        }
+        /* Stili per feedback */
+        .options-container button:disabled {
+            cursor: not-allowed;
+            opacity: 0.9;
+            box-shadow: none;
+        }
+        .correct { 
+            background-color: #4caf50 !important; 
+            box-shadow: 0 4px #388e3c;
+        }
+        .wrong { 
+            background-color: #f44336 !important;
+            box-shadow: 0 4px #d32f2f;
+        }
+
+        #result {
+            margin-top: 30px;
+            font-size: 1.4em;
+            font-weight: bold;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: #ffcc80; 
+            color: #1a1a2e; /* Testo scuro per contrasto */
+            display: none;
+            border: 3px solid #ff5722;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Tech Challenge: Quiz IA & Informatica 🧠</h1>
+        <p class="subtitle">Metti alla prova le tue abilità digitali! Sei pronto per la sfida?</p>
+        
+        <div id="quiz-area">
+            <div class="question-box" id="question"></div>
+            <div class="options-container" id="options"></div>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "Domanda 1: Quale sigla rappresenta il 'cervello' che esegue i calcoli nel computer?",
+                options: ["GPU", "RAM", "CPU"],
+                a: "CPU"
+            },
+            {
+                q: "Domanda 2: Quale tecnologia permette a un programma di riconoscere oggetti o volti nelle foto?",
+                options: ["Virtual Reality (VR)", "Intelligenza Artificiale (IA)", "Cloud Computing"],
+                a: "Intelligenza Artificiale (IA)"
+            },
+            {
+                q: "Domanda 3: Quale acronimo indica il linguaggio standard per la struttura delle pagine web?",
+                options: ["CSS", "HTML", "Python"],
+                a: "HTML"
+            },
+            {
+                q: "Domanda 4: Che cos'è la 'RAM'?",
+                options: ["Un archivio permanente di file", "Una memoria temporanea veloce", "Un dispositivo di input"],
+                a: "Una memoria temporanea veloce"
+            },
+            {
+                q: "Domanda 5: Il processo che permette ai programmi di IA di migliorare automaticamente analizzando dati si chiama:",
+                options: ["Data Scraping", "Machine Learning", "Software Testing"],
+                a: "Machine Learning"
+            },
+            {
+                q: "Domanda 6: Cosa rappresenta il 'Bit'?",
+                options: ["L'unità più grande di archiviazione", "La cifra 0 o 1 nel codice binario", "Un tipo di file musicale"],
+                a: "La cifra 0 o 1 nel codice binario"
+            },
+            {
+                q: "Domanda 7: Se lavori su un file salvato online e accessibile ovunque, stai usando:",
+                options: ["L'Hard Disk locale", "Il Cloud Computing", "Il Sistema Operativo"],
+                a: "Il Cloud Computing"
+            },
+            {
+                q: "Domanda 8: L'insieme delle regole che descrive i passaggi precisi per risolvere un problema è chiamato:",
+                options: ["Protocollo", "Algoritmo", "Bug"],
+                a: "Algoritmo"
+            },
+            {
+                q: "Domanda 9: Quale di questi non è un linguaggio di programmazione?",
+                options: ["JavaScript", "Python", "Windows"],
+                a: "Windows"
+            },
+            {
+                q: "Domanda 10: Quale tecnologia si usa per creare conversazioni realistiche con un'IA (come Siri o Alexa)?",
+                options: ["Digitalizzazione", "Natural Language Processing (NLP)", "Crittografia"],
+                a: "Natural Language Processing (NLP)"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const resultElement = document.getElementById('result');
+
+        function showQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                const qData = questions[currentQuestionIndex];
+                
+                questionElement.textContent = `(${currentQuestionIndex + 1}/${questions.length}) - ${qData.q}`;
+                optionsElement.innerHTML = '';
+                
+                qData.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.textContent = option;
+                    button.onclick = (event) => checkAnswer(option, qData.a, event.target);
+                    optionsElement.appendChild(button);
+                });
+            } else {
+                showResult();
+            }
+        }
+
+        function checkAnswer(selectedOption, correctAnswer, button) {
+            Array.from(optionsElement.children).forEach(btn => btn.disabled = true);
+            
+            if (selectedOption === correctAnswer) {
+                score++;
+                button.classList.add('correct');
+                alert("🚀 CORRETTO! Sei velocissimo!");
+            } else {
+                button.classList.add('wrong');
+                Array.from(optionsElement.children)
+                     .find(btn => btn.textContent === correctAnswer)
+                     .classList.add('correct');
+                alert(`💥 ERRORE. La risposta esatta era: ${correctAnswer}.`);
+            }
+            
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function showResult() {
+            const total = questions.length;
+            let finalMessage = '';
+            
+            if (score === total) {
+                finalMessage = "👑 MVP! Punteggio Perfetto (10/10)! Sei il Campione della Tecnologia! 🏆";
+            } else if (score >= 8) {
+                finalMessage = `⭐ Grandioso! Hai risposto correttamente a ${score} domande su ${total}. Le tue skill sono al top!`;
+            } else if (score >= 5) {
+                finalMessage = `👍 Ottimo Lavoro! Hai totalizzato ${score} su ${total}. Sei sulla buona strada per diventare un PRO.`;
+            } else {
+                finalMessage = `Try Again! Hai totalizzato ${score} su ${total}. Ricarica la pagina e riprova la sfida! 😉`;
+            }
+            
+            document.getElementById('quiz-area').style.display = 'none';
+            resultElement.style.display = 'block';
+            resultElement.innerHTML = `**RISULTATO FINALE**<br>Punteggio: ${score} / ${total}<br><br>${finalMessage}`;
+        }
+
+        showQuestion();
+    </script>
+    </body>
+</html>
